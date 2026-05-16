@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mi proyectosena</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="navbar">
+    <h1> Tienda SENA </h1>
+    <nav>
+        <a href="#productos" id="link-productos" class="active">Productos</a>
+        <a href="#carrito" id="link-carrito">Carrito</a>
+        <a href="#historial" id="link-historial">Historial</a>
+    </nav>
+</header>
+
+<main>
+    <!-- Contenedor para mensajes UX -->
+    <div id="mensaje-usuario" class="mensaje-oculto"></div>
+
+    <!-- Sección Productos -->
+    <section id="productos" class="seccion activa">
+        <h2>Productos</h2>
+
+        <!-- Buscador -->
+        <input type="text" id="buscador" placeholder="Buscar productos..." />
+
+        <div id="contenedor-productos" class="grid"></div>
+    </section>
+
+    <!-- Sección Carrito -->
+    <section id="carrito" class="seccion">
+        <h2>Carrito</h2>
+        <ul id="lista-carrito"></ul>
+        <p>Total: <span id="total">$0.00</span></p>
+        <button id="btn-finalizar">Finalizar compra</button>
+    </section>
+
+    <!-- Sección Historial -->
+    <section id="historial" class="seccion">
+        <h2>Historial de Compras</h2>
+        <ul id="lista-historial"></ul>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

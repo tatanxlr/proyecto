@@ -1,0 +1,244 @@
+/* Reset y base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #3b3f72;
+    color: white;
+    padding: 15px 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.navbar nav a {
+    color: #cbd5e1;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+    cursor: pointer;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #fbbf24; 
+}
+
+/* Secciones */
+.seccion {
+    display: none;
+    padding: 20px 40px;
+    background: white;
+    margin: 20px auto;
+    max-width: 1000px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.activa {
+    display: block;
+}
+
+/* Buscador */
+#buscador {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 2px solid #667eea;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#buscador:focus {
+    outline: none;
+    border-color: #fbbf24;
+}
+
+/* Grid productos */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* Tarjetas */
+.card {
+    background: #f9fafb;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin: 0 0 10px;
+    font-size: 1.3rem;
+    color: #3b3f72;
+}
+
+.card p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+button, .btn-agregar {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+button:hover, .btn-agregar:hover {
+    background: #5a67d8;
+}
+
+/* Carrito */
+#lista-carrito {
+    list-style: none;
+    padding: 0;
+    font-size: 1.1rem;
+    color: #3b3f72;
+}
+
+#lista-carrito li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#lista-carrito li input.cantidad-input {
+    width: 50px;
+    margin: 0 10px;
+    padding: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+}
+
+#lista-carrito li button.btn-eliminar {
+    background: #f87171;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+#lista-carrito li button.btn-eliminar:hover {
+    background: #dc2626;
+}
+
+#total {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: #fbbf24;
+    margin-top: 15px;
+}
+
+/* Botón finalizar compra */
+#btn-finalizar {
+    background: #fbbf24;
+    color: #3b3f72;
+    border: none;
+    padding: 15px 30px;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin-top: 20px;
+    transition: background-color 0.3s ease;
+}
+
+#btn-finalizar:hover {
+    background: #d19e1a;
+}
+
+/* Historial */
+#lista-historial {
+    list-style: none;
+    padding: 0;
+    font-size: 1.1rem;
+    color: #3b3f72;
+}
+
+#lista-historial li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Mensajes UX */
+#mensaje-usuario {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    color: white;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.mensaje-oculto {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mensaje-exito {
+    background-color: #22c55e; 
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mensaje-error {
+    background-color: #ef4444; 
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.mensaje-info {
+    background-color: #3b82f6; 
+    opacity: 1;
+    pointer-events: auto;
+}

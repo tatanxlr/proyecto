@@ -6,20 +6,19 @@
 body {
     margin: 0;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: #333;
+    background: #f5f7fb;
+    color: #111827;
     min-height: 100vh;
 }
 
 /* Navbar */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #3b3f72;
-    color: white;
-    padding: 15px 20px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+.navbar nav a {
+    color: #cbd5e1;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #60a5fa;
 }
 
 .navbar nav a {
@@ -41,11 +40,6 @@ body {
 .seccion {
     display: none;
     padding: 20px 40px;
-    background: white;
-    margin: 20px auto;
-    max-width: 1000px;
-    border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
 }
 
 .activa {
@@ -77,17 +71,16 @@ body {
 
 /* Tarjetas */
 .card {
-    background: #f9fafb;
-    border-radius: 15px;
-    padding: 20px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     text-align: center;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
 }
 
 .card img {
@@ -112,15 +105,9 @@ body {
 }
 
 button, .btn-agregar {
-    background: #667eea;
+    background: #2563eb;
     color: white;
-    border: none;
-    padding: 12px 20px;
-    cursor: pointer;
-    border-radius: 10px;
-    font-size: 1rem;
-    font-weight: 600;
-    transition: background-color 0.3s ease;
+    border-radius: 8px;
 }
 
 button:hover, .btn-agregar:hover {
@@ -226,19 +213,223 @@ button:hover, .btn-agregar:hover {
 }
 
 .mensaje-exito {
-    background-color: #22c55e; 
-    opacity: 1;
-    pointer-events: auto;
+    background-color: #16a34a;
 }
 
 .mensaje-error {
-    background-color: #ef4444; 
-    opacity: 1;
-    pointer-events: auto;
+    background-color: #dc2626;
 }
 
 .mensaje-info {
-    background-color: #3b82f6; 
-    opacity: 1;
-    pointer-events: auto;
+    background-color: #2563eb;
 }
+.card button{
+
+    margin-top: 8px;
+
+    margin-right: 5px;
+
+    padding: 8px 12px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+}
+
+.card button:hover{
+
+    opacity: 0.8;
+
+}
+
+.btn-agregar{
+
+    background: #28a745;
+
+    color: white;
+
+}
+
+.card button:nth-child(5){
+
+    background: #007bff;
+
+    color: white;
+
+}
+
+.card button:nth-child(6){
+
+    background: #dc3545;
+
+    color: white;
+
+}
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+/* Fondo oscuro */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    animation: fadeIn 0.3s ease;
+}
+
+/* Contenido */
+.modal-contenido {
+    background: white;
+    width: 350px;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    animation: slideDown 0.3s ease;
+}
+
+/* Inputs */
+.modal-contenido input {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+/* Botón cerrar */
+.cerrar {
+    float: right;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slideDown {
+    from {transform: translateY(-30px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+/* FONDO OSCURO */
+.ml-modal {
+    display: none;
+    position: fixed;
+    z-index: 99999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+    animation: fadeIn 0.2s ease;
+}
+
+/* CAJA PRINCIPAL */
+.ml-modal-box {
+    background: white;
+    width: 420px;
+    margin: 8% auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    animation: pop 0.25s ease;
+}
+
+/* HEADER */
+.ml-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #ffe600; /* amarillo tipo MercadoLibre */
+    font-weight: bold;
+}
+
+.ml-close {
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* BODY */
+.ml-modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ml-modal-body label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+}
+
+.ml-modal-body input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+}
+
+/* FOOTER */
+.ml-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px 20px;
+    background: #f5f5f5;
+}
+
+/* BOTONES */
+.btn-cancelar {
+    background: #ddd;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-guardar {
+    background: #3483fa;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ANIMACIONES */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes pop {
+    from {transform: scale(0.9); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+.btn-eliminar {
+    background: #ef4444;
+}
+
+.btn-eliminar:hover {
+    background: #b52a37;
+}   

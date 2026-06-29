@@ -1,51 +1,176 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Mi proyectosena</title>
-<link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda</title>
+<link rel="stylesheet" href="styles.css">
 </head>
+<!-- MODAL CONFIRMAR ELIMINACIÓN -->
+<div id="modal-eliminar" class="ml-modal">
+
+    <div class="ml-modal-box">
+
+        <div class="ml-modal-header">
+            <h2>Confirmar eliminación</h2>
+            <span onclick="cerrarModalEliminar()" class="ml-close">&times;</span>
+        </div>
+
+        <div class="ml-modal-body">
+            <p>¿Seguro que deseas eliminar este producto?</p>
+            <p id="producto-a-eliminar" style="font-weight:bold;"></p>
+        </div>
+
+        <div class="ml-modal-footer">
+
+            <button class="btn-cancelar" onclick="cerrarModalEliminar()">
+                Cancelar
+            </button>
+
+            <button class="btn-eliminar" onclick="confirmarEliminar()">
+                Sí, eliminar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- MODAL amarillo -->
+<div id="modal-editar" class="ml-modal">
+
+    <div class="ml-modal-box">
+
+        <!-- HEADER -->
+        <div class="ml-modal-header">
+            <h2>Editar producto</h2>
+            <span onclick="cerrarModal()" class="ml-close">&times;</span>
+        </div>
+
+        <!-- CUERPO -->
+        <div class="ml-modal-body">
+
+            <input type="hidden" id="modal-id">
+
+            <label>Nombre</label>
+            <input id="modal-nombre" type="text">
+
+            <label>Precio</label>
+            <input id="modal-precio" type="number">
+
+            <label>Imagen (URL)</label>
+            <input id="modal-imagen" type="text">
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="ml-modal-footer">
+
+            <button class="btn-cancelar" onclick="cerrarModal()">
+                Cancelar
+            </button>
+
+            <button class="btn-guardar" onclick="guardarEdicion()">
+                Guardar cambios
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- MODAL EDITAR PRODUCTO -->
+<div id="modal-editar" class="modal">
+
+    <div class="modal-contenido">
+
+        <span class="cerrar" onclick="cerrarModal()">&times;</span>
+
+        <h2>Editar Producto</h2>
+
+        <input id="modal-id" type="hidden">
+
+        <input id="modal-nombre" placeholder="Nombre">
+        <input id="modal-precio" placeholder="Precio">
+        <input id="modal-imagen" placeholder="Imagen URL">
+
+        <button onclick="guardarEdicion()">Guardar cambios</button>
+
+    </div>
+
+</div>
 <body>
 
+<!-- LOGIN -->
+<div id="login-box">
+    <h2>Login</h2>
+    <input id="correo" placeholder="Correo">
+    <input id="password" type="password" placeholder="Contraseña">
+    <button onclick="login()">Entrar</button>
+</div>
+
+<!-- USUARIO -->
+<div id="usuario-logueado" style="display: none;">
+    <span id="texto-bienvenida">Bienvenido</span>
+    <button id="btn-logout">Cerrar Sesión</button>
+</div>
+
+<!-- ADMIN -->
+<div id="crud-admin" style="display:none;">
+    <h2>Panel Admin</h2>
+
+    <input id="id-producto" placeholder="ID">
+    <input id="nombre-producto" placeholder="Nombre">
+    <input id="precio-producto" placeholder="Precio">
+    <input id="imagen-producto" placeholder="Imagen">
+
+    <button onclick="agregarProducto()">Agregar</button>
+    <button onclick="editarProducto()">Editar</button>
+</div>
+
+<!-- NAVBAR -->
 <header class="navbar">
-    <h1> Tienda SENA </h1>
+    <h1>Tienda Online</h1>
+
     <nav>
-        <a href="#productos" id="link-productos" class="active">Productos</a>
-        <a href="#carrito" id="link-carrito">Carrito</a>
-        <a href="#historial" id="link-historial">Historial</a>
+        <a href="#productos" class="active">Productos</a>
+        <a href="#carrito">Carrito</a>
+        <a href="#historial">Historial</a>
     </nav>
 </header>
 
 <main>
-    <!-- Contenedor para mensajes UX -->
-    <div id="mensaje-usuario" class="mensaje-oculto"></div>
 
-    <!-- Sección Productos -->
-    <section id="productos" class="seccion activa">
-        <h2>Productos</h2>
+<!-- MENSAJES -->
+<div id="mensaje-usuario"></div>
 
-        <!-- Buscador -->
-        <input type="text" id="buscador" placeholder="Buscar productos..." />
+<!-- PRODUCTOS -->
+<section id="productos" class="seccion activa">
+    <h2>Productos</h2>
+    <input type="text" id="buscador" placeholder="Buscar productos...">
+    <div id="contenedor-productos" class="grid"></div>
+</section>
 
-        <div id="contenedor-productos" class="grid"></div>
-    </section>
+<!-- CARRITO -->
+<section id="carrito" class="seccion">
+    <h2>Carrito</h2>
 
-    <!-- Sección Carrito -->
-    <section id="carrito" class="seccion">
-        <h2>Carrito</h2>
-        <ul id="lista-carrito"></ul>
-        <p>Total: <span id="total">$0.00</span></p>
-        <button id="btn-finalizar">Finalizar compra</button>
-    </section>
+    <ul id="lista-carrito"></ul>
 
-    <!-- Sección Historial -->
-    <section id="historial" class="seccion">
-        <h2>Historial de Compras</h2>
-        <ul id="lista-historial"></ul>
-    </section>
+    <p>Total: <span id="total">$0.00</span></p>
+
+    <button id="btn-finalizar">Finalizar compra</button>
+</section>
+
+<!-- HISTORIAL -->
+<section id="historial" class="seccion">
+    <h2>Historial</h2>
+    <ul id="lista-historial"></ul>
+</section>
+
 </main>
 
 <script src="script.js"></script>
+
 </body>
 </html>

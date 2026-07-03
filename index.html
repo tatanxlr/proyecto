@@ -6,6 +6,210 @@
 <title>Tienda</title>
 <link rel="stylesheet" href="styles.css">
 </head>
+
+
+<body>
+
+<!-- ADMIN -->
+<div id="crud-admin" class="panel-admin" style="display:none;">
+
+    <h2>⚙ Panel de Administración</h2>
+
+    <div class="form-admin">
+
+        <div class="campo">
+
+            <label>Nombre del producto</label>
+
+            <input
+                id="nombre-producto"
+                type="text"
+                placeholder="Ej: Laptop Lenovo">
+
+        </div>
+
+        <div class="campo">
+
+            <label>Precio</label>
+
+            <input
+                id="precio-producto"
+                type="number"
+                placeholder="Ej: 2500000">
+
+        </div>
+
+        <div class="campo">
+
+            <label>Imagen</label>
+
+            <input
+                id="imagen-producto"
+                type="text"
+                placeholder="URL de la imagen">
+
+        </div>
+
+        <button class="btn-admin" onclick="agregarProducto()">
+
+            ➕ Agregar producto
+
+        </button>
+
+    </div>
+
+</div>
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <div class="logo">
+
+    <span class="logo-icono">🛍️</span>
+
+    <div class="logo-texto">
+
+        <h1>NovaShop</h1>
+
+        <span>Compra fácil, rápida y segura</span>
+
+    </div>
+
+</div>
+
+    <div class="barra-busqueda">
+        <input
+            type="text"
+            id="buscador"
+            placeholder="Buscar productos..."
+        >
+    </div>
+
+    <div class="acciones">
+
+        <div class="carrito-icono">
+
+    <button id="btn-carrito" class="icono" title="Carrito">
+        🛒
+    </button>
+
+    <span id="contador-carrito">0</span>
+
+</div>
+
+        <div class="usuario-menu">
+
+    <button id="btn-usuario" class="icono" title="Mi cuenta">
+        👤
+    </button>
+
+    <div id="login-box">
+
+        <h3>Iniciar sesión</h3>
+
+        <input id="correo" placeholder="Correo">
+
+        <input id="password" type="password" placeholder="Contraseña">
+
+        <button onclick="login()">
+            Entrar
+        </button>
+
+        <!-- USUARIO -->
+
+        <div id="usuario-logueado" style="display: none;">
+
+        <span id="texto-bienvenida">Bienvenido</span>
+
+        <button id="btn-logout">Cerrar Sesión</button>
+</div>
+
+    </div>
+
+</div>
+
+    </div>
+
+</header>
+<!-- HERO / BANNER -->
+
+<section class="hero">
+
+    <div class="hero-texto">
+
+        <h2>¡Bienvenido a NovaShop!</h2>
+
+        <p>
+            Tecnología, hogar y los mejores productos en un solo lugar.
+        </p>
+
+        <ul>
+
+            <li>✔ Productos de alta calidad</li>
+
+            <li>✔ Compra fácil y segura</li>
+
+            <li>✔ Envíos a todo Colombia</li>
+
+        </ul>
+
+        <button onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">
+
+            Explorar productos
+
+        </button>
+
+    </div>
+
+    <div class="hero-imagen">
+
+        💻🛒📱
+
+    </div>
+
+</section>
+<main>
+
+<!-- MENSAJES -->
+<div id="mensaje-usuario"></div>
+
+<!-- PRODUCTOS -->
+<section id="productos" class="seccion activa">
+    <h2>Productos</h2>
+    <div id="contenedor-productos" class="grid"></div>
+</section>
+
+<!-- CARRITO LATERAL -->
+
+<div id="overlay"></div>
+<div id="carrito" class="carrito-lateral">
+
+    <div class="carrito-header">
+        <h2>🛒 Mi carrito</h2>
+
+        <button id="cerrar-carrito">&times;</button>
+    </div>
+
+    <ul id="lista-carrito"></ul>
+
+    <div class="carrito-footer">
+
+        <p><strong>Total:</strong> <span id="total">$0.00</span></p>
+
+        <button id="btn-finalizar">Finalizar compra</button>
+
+        <button id="btn-seguir">Seguir comprando</button>
+
+    </div>
+
+</div>
+
+<!-- HISTORIAL -->
+<section id="historial" class="seccion">
+    <h2>Historial</h2>
+    <ul id="lista-historial"></ul>
+</section>
+
+</main>
 <!-- MODAL CONFIRMAR ELIMINACIÓN -->
 <div id="modal-eliminar" class="ml-modal">
 
@@ -36,7 +240,10 @@
     </div>
 
 </div>
+
+
 <!-- MODAL amarillo -->
+
 <div id="modal-editar" class="ml-modal">
 
     <div class="ml-modal-box">
@@ -79,96 +286,6 @@
     </div>
 
 </div>
-<!-- MODAL EDITAR PRODUCTO -->
-<div id="modal-editar" class="modal">
-
-    <div class="modal-contenido">
-
-        <span class="cerrar" onclick="cerrarModal()">&times;</span>
-
-        <h2>Editar Producto</h2>
-
-        <input id="modal-id" type="hidden">
-
-        <input id="modal-nombre" placeholder="Nombre">
-        <input id="modal-precio" placeholder="Precio">
-        <input id="modal-imagen" placeholder="Imagen URL">
-
-        <button onclick="guardarEdicion()">Guardar cambios</button>
-
-    </div>
-
-</div>
-<body>
-
-<!-- LOGIN -->
-<div id="login-box">
-    <h2>Login</h2>
-    <input id="correo" placeholder="Correo">
-    <input id="password" type="password" placeholder="Contraseña">
-    <button onclick="login()">Entrar</button>
-</div>
-
-<!-- USUARIO -->
-<div id="usuario-logueado" style="display: none;">
-    <span id="texto-bienvenida">Bienvenido</span>
-    <button id="btn-logout">Cerrar Sesión</button>
-</div>
-
-<!-- ADMIN -->
-<div id="crud-admin" style="display:none;">
-    <h2>Panel Admin</h2>
-
-    <input id="id-producto" placeholder="ID">
-    <input id="nombre-producto" placeholder="Nombre">
-    <input id="precio-producto" placeholder="Precio">
-    <input id="imagen-producto" placeholder="Imagen">
-
-    <button onclick="agregarProducto()">Agregar</button>
-    <button onclick="editarProducto()">Editar</button>
-</div>
-
-<!-- NAVBAR -->
-<header class="navbar">
-    <h1>Tienda Online</h1>
-
-    <nav>
-        <a href="#productos" class="active">Productos</a>
-        <a href="#carrito">Carrito</a>
-        <a href="#historial">Historial</a>
-    </nav>
-</header>
-
-<main>
-
-<!-- MENSAJES -->
-<div id="mensaje-usuario"></div>
-
-<!-- PRODUCTOS -->
-<section id="productos" class="seccion activa">
-    <h2>Productos</h2>
-    <input type="text" id="buscador" placeholder="Buscar productos...">
-    <div id="contenedor-productos" class="grid"></div>
-</section>
-
-<!-- CARRITO -->
-<section id="carrito" class="seccion">
-    <h2>Carrito</h2>
-
-    <ul id="lista-carrito"></ul>
-
-    <p>Total: <span id="total">$0.00</span></p>
-
-    <button id="btn-finalizar">Finalizar compra</button>
-</section>
-
-<!-- HISTORIAL -->
-<section id="historial" class="seccion">
-    <h2>Historial</h2>
-    <ul id="lista-historial"></ul>
-</section>
-
-</main>
 
 <script src="script.js"></script>
 

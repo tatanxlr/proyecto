@@ -3,6 +3,7 @@ let carrito = [];
 let historial = [];
 let productosFiltrados = [];
 let productoEliminarId = null;
+let esAdmin = false;
 document.addEventListener("DOMContentLoaded", () => {
     verificarSesion();
     cargarCarrito();
@@ -11,6 +12,11 @@ document.addEventListener("DOMContentLoaded", () => {
     
     document.getElementById("btn-finalizar").addEventListener("click", finalizarCompra);
     document.getElementById("buscador").addEventListener("input", filtrarProductos);
+    const btnLogout = document.getElementById("btn-logout");
+
+    if (btnLogout) {
+    btnLogout.addEventListener("click", logout);
+    }
 
     // ❌ NO cargar productos aquí
     cargarProductosDesdeBD();
@@ -53,50 +59,65 @@ function cargarProductos() {
 function mostrarProductos(lista) {
 
     const contenedor = document.getElementById("contenedor-productos");
-
     contenedor.innerHTML = "";
 
     if (lista.length === 0) {
-
         contenedor.innerHTML = "<p>No se encontraron productos.</p>";
-
         return;
-
     }
 
     lista.forEach(producto => {
 
         const card = document.createElement("div");
-
         card.classList.add("card");
 
         card.innerHTML = `
 
-        <img src="${producto.Imagen}" alt="${producto.Nombre}">
+            <img src="${producto.Imagen}" alt="${producto.Nombre}">
 
-        <h3>${producto.Nombre}</h3>
+            <div class="card-info">
 
-        <p>$${parseFloat(producto.Precio).toFixed(2)}</p>
+                <div class="info-producto">
 
-        <button
-        class="btn-agregar"
-        data-nombre="${producto.Nombre}"
-        data-precio="${producto.Precio}">
-        Agregar al carrito
-        </button>
+                    <h3>${producto.Nombre}</h3>
 
-        <button
-        class="btn-editar"
-        data-id="${producto.ID_Producto}"
-        data-nombre="${producto.Nombre}"
-        data-precio="${producto.Precio}"
-        data-imagen="${producto.Imagen}">
-        Editar
-        </button>
+                    <p class="precio">
+                        $${Number(producto.Precio).toLocaleString("es-CO")}
+                    </p>
 
-        <button onclick="eliminarProducto(${producto.ID_Producto}, '${producto.Nombre}')">
-        Eliminar
-        </button>
+                </div>
+
+                <button
+                    class="btn-agregar"
+                    data-nombre="${producto.Nombre}"
+                    data-precio="${producto.Precio}">
+                    🛒 Agregar al carrito
+                </button>
+
+                ${esAdmin ? `
+
+                <div class="acciones-admin">
+
+                    <button
+                        class="btn-editar"
+                        data-id="${producto.ID_Producto}"
+                        data-nombre="${producto.Nombre}"
+                        data-precio="${producto.Precio}"
+                        data-imagen="${producto.Imagen}">
+                        ✏ Editar
+                    </button>
+
+                    <button
+                        class="btn-eliminar"
+                        onclick="eliminarProducto(${producto.ID_Producto}, '${producto.Nombre}')">
+                        🗑 Eliminar
+                    </button>
+
+                </div>
+
+                ` : ""}
+
+            </div>
 
         `;
 
@@ -104,36 +125,30 @@ function mostrarProductos(lista) {
 
     });
 
-    // BOTONES AGREGAR
+    // Eventos botón Agregar
     document.querySelectorAll(".btn-agregar").forEach(button => {
 
         button.addEventListener("click", () => {
 
-            const nombre = button.getAttribute("data-nombre");
-
-            const precio = parseFloat(button.getAttribute("data-precio"));
-
-            agregarAlCarrito(nombre, precio);
+            agregarAlCarrito(
+                button.dataset.nombre,
+                parseFloat(button.dataset.precio)
+            );
 
         });
 
     });
 
-    // BOTONES EDITAR
+    // Eventos botón Editar
     document.querySelectorAll(".btn-editar").forEach(button => {
 
         button.addEventListener("click", () => {
 
             cargarProductoEditar(
-
-                button.getAttribute("data-id"),
-
-                button.getAttribute("data-nombre"),
-
-                button.getAttribute("data-precio"),
-
-                button.getAttribute("data-imagen")
-
+                button.dataset.id,
+                button.dataset.nombre,
+                button.dataset.precio,
+                button.dataset.imagen
             );
 
         });
@@ -181,7 +196,7 @@ function mostrarCarrito() {
             // Modificar la cantidad en memoria
             carrito[idx].cantidad = val;
             
-            // 🔥 MEJORA CRÍTICA: Guardar en LocalStorage y refrescar para mantener los datos sincronizados
+            // Guardar en LocalStorage y refrescar para mantener los datos sincronizados
             guardarCarrito();
             mostrarCarrito();
             mostrarMensaje(`Cantidad actualizada para "${carrito[idx].nombre}".`, "info");
@@ -219,6 +234,7 @@ function agregarAlCarrito(nombre, precio) {
 
     guardarCarrito();
     mostrarCarrito();
+    actualizarContadorCarrito();
     mostrarMensaje(`Se agregó "${nombre}" al carrito`, "exito");
 }
 
@@ -226,6 +242,7 @@ function eliminarDelCarrito(index) {
     carrito.splice(index, 1);
     guardarCarrito();
     mostrarCarrito();
+    actualizarContadorCarrito();
 }
 // --- FUNCIÓN DE LOGIN OPTIMIZADA ---
 function login() {
@@ -257,14 +274,21 @@ function login() {
 
         if (partes[0] === "OK") {
             const rol = partes[1];
+            esAdmin = (rol === "admin");
             document.getElementById("login-box").style.display = "none";
-            document.getElementById("usuario-logueado").innerText = `Bienvenido (${rol})`;
 
-            if (rol === "admin") {
-                document.getElementById("crud-admin").style.display = "block";
-            } else {
-                document.getElementById("crud-admin").style.display = "none";
-            }
+            const usuario = document.getElementById("usuario-logueado");
+            usuario.style.display = "block";
+
+            document.getElementById("texto-bienvenida").textContent = `Bienvenido (${rol})`;
+
+        if (rol === "admin") {
+            document.getElementById("crud-admin").style.display = "block";
+        } else {
+            document.getElementById("crud-admin").style.display = "none";
+        }
+            cargarProductos();
+            
             mostrarMensaje("Inicio de sesión exitoso", "exito");
         } else {
             mostrarMensaje("Credenciales inválidas", "error");
@@ -288,6 +312,7 @@ function cargarCarrito() {
         carrito = [];
     }
     mostrarCarrito();
+    actualizarContadorCarrito();
 }
 
 // --- Historial ---
@@ -328,6 +353,7 @@ function finalizarCompra() {
         carrito = [];
         guardarCarrito();
         mostrarCarrito();
+        actualizarContadorCarrito();
         mostrarHistorial();
     })
     .catch(err => {
@@ -371,25 +397,85 @@ function cargarHistorial() {
 // --- Navegación ---
 
 function configurarNavegacion() {
-    document.querySelectorAll("header nav a").forEach(link => {
-        link.addEventListener("click", (e) => {
-            e.preventDefault();
-            const seccion = link.getAttribute("href").substring(1);
-            mostrarSeccion(seccion);
-            actualizarNavActivo(seccion);
+
+    const btnCarrito = document.getElementById("btn-carrito");
+    const btnUsuario = document.getElementById("btn-usuario");
+
+    const panelCarrito = document.getElementById("carrito");
+    const cerrarCarrito = document.getElementById("cerrar-carrito");
+    const btnSeguir = document.getElementById("btn-seguir");
+    const overlay = document.getElementById("overlay");
+
+    // Abrir carrito
+    if (btnCarrito) {
+        btnCarrito.addEventListener("click", () => {
+
+            panelCarrito.classList.add("abierto");
+            overlay.classList.add("activo");
+
         });
+    }
+
+    // Cerrar carrito con la X
+    if (cerrarCarrito) {
+        cerrarCarrito.addEventListener("click", () => {
+
+            panelCarrito.classList.remove("abierto");
+            overlay.classList.remove("activo");
+
+        });
+    }
+
+    // Seguir comprando
+    if (btnSeguir) {
+        btnSeguir.addEventListener("click", () => {
+
+            panelCarrito.classList.remove("abierto");
+            overlay.classList.remove("activo");
+
+        });
+    }
+
+    // Cerrar haciendo clic fuera
+    if (overlay) {
+        overlay.addEventListener("click", () => {
+
+            panelCarrito.classList.remove("abierto");
+            overlay.classList.remove("activo");
+
+        });
+    }
+
+    // Botón usuario 
+
+    if (btnUsuario) {
+    btnUsuario.addEventListener("click", () => {
+
+        const loginBox = document.getElementById("login-box");
+
+        if (document.getElementById("usuario-logueado").style.display === "flex") {
+            mostrarMensaje("Ya tienes una sesión iniciada", "info");
+            return;
+        }
+
+        if (loginBox.style.display === "block") {
+            loginBox.style.display = "none";
+        } else {
+            loginBox.style.display = "block";
+        }
+
     });
 }
-
+}
 function mostrarSeccion(seccion) {
     document.querySelectorAll(".seccion").forEach(s => s.classList.remove("activa"));
     document.getElementById(seccion).classList.add("activa");
 }
 
 function actualizarNavActivo(seccion) {
-    document.querySelectorAll("header nav a").forEach(link => {
-        link.classList.toggle("active", link.getAttribute("href").substring(1) === seccion);
-    });
+
+    // Ya no se usa porque cambiamos el menú por botones.
+
 }
 
 // --- Buscador ---
@@ -413,10 +499,20 @@ function verificarSesion(){
 
         if(data !== "NO"){
 
-            document.getElementById("usuario-logueado").innerText =
-            "Bienvenido " + data + " ✔";
-
             document.getElementById("login-box").style.display = "none";
+
+            const usuario = document.getElementById("usuario-logueado");
+            usuario.style.display = "flex";
+
+            document.getElementById("texto-bienvenida").textContent =
+            "Bienvenido " + data + " ✔";
+            esAdmin = (data === "admin");
+
+            if (esAdmin) {
+            document.getElementById("crud-admin").style.display = "block";
+            }
+
+            cargarProductos();
 
         }
 
@@ -429,7 +525,9 @@ function logout(){
     fetch("php/logout.php")
     .then(res => res.text())
     .then(data => {
-
+        document.getElementById("usuario-logueado").style.display = "none";
+        document.getElementById("login-box").style.display = "none";
+        esAdmin = false;
         location.reload();
 
     });
@@ -550,4 +648,24 @@ function confirmarEliminar(){
         cerrarModalEliminar();
         cargarProductosDesdeBD();
     });
+}
+
+function actualizarContadorCarrito(){
+
+    const contador = document.getElementById("contador-carrito");
+
+    const cantidad = carrito.reduce((total,item)=> total + item.cantidad,0);
+
+    contador.textContent = cantidad;
+
+    if(cantidad>0){
+
+        contador.style.display="flex";
+
+    }else{
+
+        contador.style.display="none";
+
+    }
+
 }

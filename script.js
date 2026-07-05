@@ -78,20 +78,36 @@ function mostrarProductos(lista) {
             <div class="card-info">
 
                 <div class="info-producto">
+                <h3>${producto.Nombre}</h3>
 
-                    <h3>${producto.Nombre}</h3>
-
-                    <p class="precio">
-                        $${Number(producto.Precio).toLocaleString("es-CO")}
-                    </p>
+                <p class="precio">
+                 $${Number(producto.Precio).toLocaleString("es-CO")}
+                </p>
 
                 </div>
 
-                <button
-                    class="btn-agregar"
-                    data-nombre="${producto.Nombre}"
-                    data-precio="${producto.Precio}">
-                    🛒 Agregar al carrito
+                <p class="stock ${
+                  producto.Stock == 0
+                 ? "agotado"
+                 : producto.Stock <= 3
+                 ? "poco-stock"
+                 : "stock-disponible"
+                 }">
+                 ${
+                     producto.Stock == 0
+                      ? "❌ Agotado"
+                      : producto.Stock <= 3
+                      ? "⚠ Solo quedan " + producto.Stock + " unidades"
+                      : "✔ Disponible (" + producto.Stock + " unidades)"
+}
+                 </p>
+
+                 <button
+                  class="btn-agregar"
+                  data-nombre="${producto.Nombre}"
+                  data-precio="${producto.Precio}"
+                  ${producto.Stock == 0 ? "disabled" : ""}>
+                  ${producto.Stock == 0 ? "Agotado" : "🛒 Agregar al carrito"}
                 </button>
 
                 ${esAdmin ? `
@@ -214,10 +230,24 @@ function mostrarCarrito() {
 }
 
 function agregarAlCarrito(nombre, precio) {
+
+    const producto = productos.find(p => p.Nombre === nombre);
+
+    if (producto && producto.Stock <= 0) {
+
+        mostrarMensaje("Este producto está agotado", "error");
+
+        return;
+
+    }
+
     // Validar que el nombre exista y que el precio sea un número válido mayor a 0
     if (!nombre || isNaN(precio) || precio <= 0) {
+
         mostrarMensaje("Producto inválido o sin precio asignado", "error");
+
         return;
+
     }
 
     const index = carrito.findIndex(item => item.nombre === nombre);
@@ -236,8 +266,7 @@ function agregarAlCarrito(nombre, precio) {
     mostrarCarrito();
     actualizarContadorCarrito();
     mostrarMensaje(`Se agregó "${nombre}" al carrito`, "exito");
-}
-
+}   
 function eliminarDelCarrito(index) {
     carrito.splice(index, 1);
     guardarCarrito();
@@ -397,7 +426,7 @@ function cargarHistorial() {
 // --- Navegación ---
 
 function configurarNavegacion() {
-
+console.log("Configurando navegación");
     const btnCarrito = document.getElementById("btn-carrito");
     const btnUsuario = document.getElementById("btn-usuario");
 
@@ -451,9 +480,16 @@ function configurarNavegacion() {
     if (btnUsuario) {
     btnUsuario.addEventListener("click", () => {
 
+        console.log("CLICK");
+
         const loginBox = document.getElementById("login-box");
 
-        if (document.getElementById("usuario-logueado").style.display === "flex") {
+        console.log("Display:", loginBox.style.display);
+
+        console.log("Usuario:", document.getElementById("usuario-logueado").style.display);
+
+        if (usuarioLogueado) {
+            console.log("YA LOGUEADO");
             mostrarMensaje("Ya tienes una sesión iniciada", "info");
             return;
         }
@@ -465,7 +501,6 @@ function configurarNavegacion() {
         }
 
     });
-}
 }
 function mostrarSeccion(seccion) {
     document.querySelectorAll(".seccion").forEach(s => s.classList.remove("activa"));

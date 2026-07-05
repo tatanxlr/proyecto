@@ -488,11 +488,11 @@ console.log("Configurando navegación");
 
         console.log("Usuario:", document.getElementById("usuario-logueado").style.display);
 
-        if (usuarioLogueado) {
-            console.log("YA LOGUEADO");
-            mostrarMensaje("Ya tienes una sesión iniciada", "info");
-            return;
-        }
+       if (document.getElementById("usuario-logueado").style.display === "flex") {
+    console.log("YA LOGUEADO");
+    mostrarMensaje("Ya tienes una sesión iniciada", "info");
+    return;
+}
 
         if (loginBox.style.display === "block") {
             loginBox.style.display = "none";
@@ -500,7 +500,8 @@ console.log("Configurando navegación");
             loginBox.style.display = "block";
         }
 
-    });
+      });
+}
 }
 function mostrarSeccion(seccion) {
     document.querySelectorAll(".seccion").forEach(s => s.classList.remove("activa"));
@@ -693,13 +694,13 @@ function actualizarContadorCarrito(){
 
     contador.textContent = cantidad;
 
-    if(cantidad>0){
+    if(cantidad > 0){
 
-        contador.style.display="flex";
+        contador.style.display = "flex";
 
     }else{
 
-        contador.style.display="none";
+        contador.style.display = "none";
 
     }
 

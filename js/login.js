@@ -32,7 +32,7 @@ function login() {
             document.getElementById("login-box").style.display = "none";
 
             const usuario = document.getElementById("usuario-logueado");
-            usuario.style.display = "block";
+            usuario.style.display = "flex";
 
             document.getElementById("texto-bienvenida").textContent = `Bienvenido (${rol})`;
 

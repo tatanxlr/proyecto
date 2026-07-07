@@ -40,26 +40,37 @@ function guardarEdicion(){
     const id = document.getElementById("modal-id").value;
     const nombre = document.getElementById("modal-nombre").value;
     const precio = document.getElementById("modal-precio").value;
+    const stock = document.getElementById("modal-stock").value;
     const imagen = document.getElementById("modal-imagen").value;
 
     fetch("php/editar_producto.php", {
-        method: "POST",
+
+        method:"POST",
+
         headers:{
             "Content-Type":"application/x-www-form-urlencoded"
         },
-        body:`id=${id}&nombre=${nombre}&precio=${precio}&imagen=${imagen}`
+
+        body:
+        `id=${id}&nombre=${encodeURIComponent(nombre)}&precio=${precio}&stock=${stock}&imagen=${encodeURIComponent(imagen)}`
+
     })
+
     .then(res => res.text())
+
     .then(data => {
 
-        mostrarMensaje(data, "info");
+        mostrarMensaje(data,"exito");
 
         cerrarModal();
+
         cargarProductosDesdeBD();
+
     });
+
 }
 
-function cargarProductoEditar(id, nombre, precio, imagen){
+function cargarProductoEditar(id, nombre, precio, imagen, stock){
 
     document.getElementById("modal-editar").style.display = "block";
 
@@ -67,6 +78,7 @@ function cargarProductoEditar(id, nombre, precio, imagen){
     document.getElementById("modal-nombre").value = nombre;
     document.getElementById("modal-precio").value = precio;
     document.getElementById("modal-imagen").value = imagen;
+    document.getElementById("modal-stock").value = stock;
 }
 
 function cerrarModal(){

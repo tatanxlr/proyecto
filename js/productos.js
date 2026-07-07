@@ -63,11 +63,12 @@ function mostrarProductos(lista) {
                  </p>
 
                  <button
-                  class="btn-agregar"
-                  data-nombre="${producto.Nombre}"
-                  data-precio="${producto.Precio}"
-                  ${producto.Stock == 0 ? "disabled" : ""}>
-                  ${producto.Stock == 0 ? "Agotado" : "🛒 Agregar al carrito"}
+                      class="btn-agregar"
+                      data-id="${producto.ID_Producto}"
+                      data-nombre="${producto.Nombre}"
+                      data-precio="${producto.Precio}"
+                      ${producto.Stock == 0 ? "disabled" : ""}>
+                      ${producto.Stock == 0 ? "Agotado" : "🛒 Agregar al carrito"}
                 </button>
 
                 ${esAdmin ? `
@@ -79,7 +80,8 @@ function mostrarProductos(lista) {
                         data-id="${producto.ID_Producto}"
                         data-nombre="${producto.Nombre}"
                         data-precio="${producto.Precio}"
-                        data-imagen="${producto.Imagen}">
+                        data-imagen="${producto.Imagen}"
+                        data-stock="${producto.Stock}"> 
                         ✏ Editar
                     </button>
 
@@ -106,10 +108,11 @@ function mostrarProductos(lista) {
 
         button.addEventListener("click", () => {
 
-            agregarAlCarrito(
-                button.dataset.nombre,
-                parseFloat(button.dataset.precio)
-            );
+           agregarAlCarrito(
+              parseInt(button.dataset.id),
+        button.dataset.nombre,
+              parseFloat(button.dataset.precio)
+);
 
         });
 
@@ -124,7 +127,9 @@ function mostrarProductos(lista) {
                 button.dataset.id,
                 button.dataset.nombre,
                 button.dataset.precio,
-                button.dataset.imagen
+                button.dataset.imagen,
+                button.dataset.stock
+                
             );
 
         });

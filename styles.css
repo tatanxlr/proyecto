@@ -1206,3 +1206,126 @@ button:hover {
     background:#9ca3af;
 
 }
+/* ===== CARRITO ===== */
+
+.item-carrito{
+
+    background:#fff;
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.carrito-info h4{
+
+    margin:0 0 10px;
+    color:#333;
+
+}
+
+.carrito-info p{
+
+    margin:6px 0;
+
+}
+
+.cantidad{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:10px 0;
+
+}
+
+.cantidad input{
+
+    width:70px;
+    text-align:center;
+
+}
+
+.subtotal{
+
+    color:#4CAF50;
+    font-weight:bold;
+
+}
+
+.btn-eliminar{
+
+    margin-top:10px;
+    background:#e53935;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.btn-eliminar:hover{
+
+    background:#c62828;
+
+}
+/* ===== HISTORIAL ===== */
+
+.card-historial{
+
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+
+}
+
+.card-historial h3{
+
+    margin-top:0;
+    color:#4CAF50;
+
+}
+
+.card-historial ul{
+
+    margin-top:10px;
+    padding-left:20px;
+
+}
+
+.card-historial li{
+
+    margin:8px 0;
+
+}
+
+.total-compra{
+
+    font-size:18px;
+    color:#2E7D32;
+
+}
+
+.historial-vacio{
+
+    text-align:center;
+    padding:40px;
+
+}
+
+.historial-vacio h3{
+
+    margin:10px 0;
+
+}
+
+.historial-vacio p{
+
+    color:#777;
+
+}

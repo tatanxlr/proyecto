@@ -8,12 +8,54 @@ function mostrarCarrito() {
     carrito.forEach((item, index) => {
         const li = document.createElement("li");
 
-        li.innerHTML = `
-            ${item.nombre} - $${item.precio.toFixed(2)} x 
-            <input type="number" min="1" value="${item.cantidad}" data-index="${index}" class="cantidad-input" />
-            = $${(item.precio * item.cantidad).toFixed(2)}
-            <button data-index="${index}" class="btn-eliminar">Eliminar</button>
-        `;
+        li.classList.add("item-carrito");
+
+li.innerHTML = `
+    <div class="carrito-info">
+
+        <h4>${item.nombre}</h4>
+
+        <p>
+            Precio:
+            <strong>
+                $${item.precio.toLocaleString("es-CO")}
+            </strong>
+        </p>
+
+        <div class="cantidad">
+
+            <span>Cantidad:</span>
+
+            <input
+                type="number"
+                min="1"
+                value="${item.cantidad}"
+                data-index="${index}"
+                class="cantidad-input">
+
+        </div>
+
+        <p class="subtotal">
+
+            Subtotal:
+            <strong>
+
+                $${(item.precio * item.cantidad).toLocaleString("es-CO")}
+
+            </strong>
+
+        </p>
+
+    </div>
+
+    <button
+        data-index="${index}"
+        class="btn-eliminar">
+
+        🗑 Eliminar
+
+    </button>
+`;
 
         lista.appendChild(li);
         suma += item.precio * item.cantidad;
@@ -54,45 +96,38 @@ function mostrarCarrito() {
 }
 
 
-function agregarAlCarrito(nombre, precio) {
+function agregarAlCarrito(id, nombre, precio) {
 
-    const producto = productos.find(p => p.Nombre === nombre);
+    const producto = productos.find(p => p.ID_Producto == id);
 
     if (producto && producto.Stock <= 0) {
-
         mostrarMensaje("Este producto está agotado", "error");
-
         return;
-
     }
 
-    // Validar que el nombre exista y que el precio sea un número válido mayor a 0
-    if (!nombre || isNaN(precio) || precio <= 0) {
-
-        mostrarMensaje("Producto inválido o sin precio asignado", "error");
-
-        return;
-
-    }
-
-    const index = carrito.findIndex(item => item.nombre === nombre);
+    const index = carrito.findIndex(item => item.id == id);
 
     if (index !== -1) {
-        carrito[index].cantidad += 1;
+
+        carrito[index].cantidad++;
+
     } else {
+
         carrito.push({
+            id: id,
             nombre: nombre,
             precio: precio,
             cantidad: 1
         });
+
     }
 
     guardarCarrito();
     mostrarCarrito();
     actualizarContadorCarrito();
-    mostrarMensaje(`Se agregó "${nombre}" al carrito`, "exito");
-}   
 
+    mostrarMensaje(`Se agregó "${nombre}" al carrito`, "exito");
+}
 
 function eliminarDelCarrito(index) {
     carrito.splice(index, 1);
@@ -164,21 +199,73 @@ function finalizarCompra() {
 
 
 function mostrarHistorial() {
+
     const lista = document.getElementById("lista-historial");
+
     lista.innerHTML = "";
 
     if (historial.length === 0) {
-        lista.innerHTML = "<p>No hay compras realizadas.</p>";
+
+        lista.innerHTML = `
+            <div class="historial-vacio">
+                🧾
+                <h3>No hay compras realizadas</h3>
+                <p>Cuando finalices una compra aparecerá aquí.</p>
+            </div>
+        `;
+
         return;
     }
 
     historial.forEach((compra, index) => {
-        const li = document.createElement("li");
-        li.innerHTML = `<strong>Compra #${index + 1} - ${compra.fecha}</strong><br>
-            Total: $${compra.total.toFixed(2)}<br>
-            Productos: ${compra.items.map(i => `${i.nombre} (x${i.cantidad})`).join(", ")}`;
-        lista.appendChild(li);
+
+        const card = document.createElement("div");
+
+        card.classList.add("card-historial");
+
+        card.innerHTML = `
+
+            <h3>🧾 Compra #${index + 1}</h3>
+
+            <p>
+                <strong>📅 Fecha:</strong><br>
+                ${compra.fecha}
+            </p>
+
+            <hr>
+
+            <p><strong>Productos</strong></p>
+
+            <ul>
+
+                ${compra.items.map(item => `
+                    <li>
+                        ${item.nombre}
+                        <strong>x${item.cantidad}</strong>
+                    </li>
+                `).join("")}
+
+            </ul>
+
+            <hr>
+
+            <p class="total-compra">
+
+                💰 Total:
+                <strong>
+
+                    $${compra.total.toLocaleString("es-CO")}
+
+                </strong>
+
+            </p>
+
+        `;
+
+        lista.appendChild(card);
+
     });
+
 }
 
 
